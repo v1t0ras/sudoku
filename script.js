@@ -6,7 +6,6 @@ let isPaused = false;
 function init() {
     newGame();
     setupEventListeners();
-}
 
 function setupEventListeners() {
     document.getElementById('new-game').addEventListener('click', newGame);
