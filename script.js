@@ -32,8 +32,9 @@ function generatePuzzle() {
     // Resolve o resto do tabuleiro
     solveSudoku(board);
     
-    // Remove números para criar o puzzle
-    let attempts = 40;
+    // Remove números para criar o puzzle com base na dificuldade
+    const difficulty = document.getElementById('difficulty').value;
+    let attempts = difficulty === 'easy' ? 30 : difficulty === 'medium' ? 40 : 50;
     while (attempts > 0) {
         let row = Math.floor(Math.random() * 9);
         let col = Math.floor(Math.random() * 9);
@@ -129,12 +130,23 @@ function renderBoard() {
 
 function handleInput(e) {
     const val = e.target.value;
+    const row = parseInt(e.target.dataset.row, 10);
+    const col = parseInt(e.target.dataset.col, 10);
+
     if (!/^[1-9]$/.test(val)) {
         e.target.value = '';
         return;
     }
-    // Validação básica: permite apenas 1-9. 
-    // A verificação completa de regras pode ser implementada aqui conforme necessário.
+
+    if (!isSafe(row, col, parseInt(val, 10))) {
+        e.target.value = '';
+        alert('Número inválido! Já existe na linha, coluna ou bloco.');
+        return;
+    }
+
+    board[row][col] = parseInt(val, 10);
+    checkWin();
+}
 }
 
 function resetTimer() {
@@ -167,3 +179,15 @@ function updateTimerDisplay() {
 }
 
 init();
+function checkWin() {
+    for (let row = 0; row < 9; row++) {
+        for (let col = 0; col < 9; col++) {
+            if (board[row][col] === 0 || !isSafe(row, col, board[row][col])) {
+                return false;
+            }
+        }
+    }
+    alert('Parabéns! Você venceu!');
+    resetTimer();
+    return true;
+}
