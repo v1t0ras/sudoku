@@ -143,6 +143,12 @@ function handleInput(e) {
         return;
     }
 
+    if (board[row][col] !== 0) {
+        e.target.value = '';
+        alert('Você não pode alterar um número já inserido.');
+        return;
+    }
+
     board[row][col] = parseInt(val, 10);
     checkWin();
 }
