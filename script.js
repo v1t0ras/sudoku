@@ -143,14 +143,16 @@ function handleInput(e) {
         return;
     }
 
-    if (board[row][col] !== 0) {
+    if (board[row][col] !== 0 && e.target.value === '') {
+        board[row][col] = 0; // Permite apagar o número da célula
+    } else if (!isSafe(row, col, parseInt(val, 10))) {
         e.target.value = '';
-        alert('Você não pode alterar um número já inserido.');
+        alert('Número inválido! Já existe na linha, coluna ou bloco.');
         return;
+    } else {
+        board[row][col] = parseInt(val, 10);
+        checkWin();
     }
-
-    board[row][col] = parseInt(val, 10);
-    checkWin();
 }
 }
 
